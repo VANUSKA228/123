@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VoiceCast — озвучка текста 5 голосами</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="bg-glow bg-glow--1"></div>
+<div class="bg-glow bg-glow--2"></div>
+
+<main class="app">
+  <header class="header">
+    <div class="logo">
+      <span class="logo__icon">🎙️</span>
+      <div>
+        <h1 class="logo__title">VoiceCast</h1>
+        <p class="logo__subtitle">Озвучит ваш текст 5 разными голосами — прямо в браузере</p>
+      </div>
+    </div>
+    <span id="support-badge" class="badge"></span>
+  </header>
+
+  <section class="card editor">
+    <label for="text-input" class="editor__label">Ваш текст</label>
+    <textarea id="text-input" class="editor__textarea" rows="4"
+      placeholder="Введите сообщение, которое нужно озвучить…">Привет! Это демонстрация озвучки одним и тем же текстом пятью разными голосами.</textarea>
+    <div class="editor__meta">
+      <span id="char-count" class="editor__count">0 символов</span>
+      <div class="editor__hint">💡 Работает офлайн, без сервера и установки. Репозиторий: <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+  </section>
+
+  <section class="card settings">
+    <div class="settings__row">
+      <div class="field">
+        <label for="rate" class="field__label">Скорость речи <b id="rate-value">1.0×</b></label>
+        <input type="range" id="rate" min="0.5" max="1.6" step="0.05" value="1" />
+      </div>
+      <div class="field">
+        <label for="pitch-global" class="field__label">Общий тон <b id="pitch-value">0 st</b></label>
+        <input type="range" id="pitch-global" min="-6" max="6" step="1" value="0" />
+      </div>
+    </div>
+    <div class="settings__actions">
+      <button id="btn-play-all" class="btn btn--primary">▶ Озвучить все 5 голосов</button>
+      <button id="btn-stop" class="btn btn--ghost" disabled>⏹ Стоп</button>
+    </div>
+  </section>
+
+  <section id="voices" class="voices"><!-- карточки голосов генерируются в voices.js --></section>
+
+  <footer class="footer">
+    Технологии: Web Speech API (SpeechSynthesis) · Vanilla JS · CSS Grid · Без зависимостей
+  </footer>
+</main>
+
+<script src="voices.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
