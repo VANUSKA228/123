@@ -51,12 +51,48 @@
 
   <section id="voices" class="voices"><!-- карточки голосов генерируются в voices.js --></section>
 
+  <!-- ============ ГЕНЕРАТИВНЫЙ ГОЛОС БАНДИТА (Web Audio API) ============ -->
+  <section class="card bandit">
+    <div class="bandit__head">
+      <span class="bandit__emoji">🥖🔫</span>
+      <div>
+        <h2 class="bandit__title">Голос Бандита — как из Сталкера</h2>
+        <p class="bandit__sub">Не робот и не TTS: живой хриплый бас собирается прямо в браузере из гармоник, формант и шумов согласных. Интонация наглая, каждый раз немного разная.</p>
+      </div>
+    </div>
+    <div class="settings__row">
+      <div class="field">
+        <label for="bandit-f0" class="field__label">Низ голоса <b id="bandit-f0-value">95 Гц</b></label>
+        <input type="range" id="bandit-f0" min="70" max="140" step="1" value="95" />
+      </div>
+      <div class="field">
+        <label for="bandit-attitude" class="field__label">Наглость <b id="bandit-attitude-value">1.0</b></label>
+        <input type="range" id="bandit-attitude" min="0" max="2" step="0.1" value="1" />
+      </div>
+      <div class="field">
+        <label for="bandit-grit" class="field__label">Хрипота <b id="bandit-grit-value">1.0</b></label>
+        <input type="range" id="bandit-grit" min="0" max="2" step="0.1" value="1" />
+      </div>
+    </div>
+    <div class="settings__actions">
+      <button id="btn-bandit" class="btn btn--bandit">🎤 Сказать голосом Бандита</button>
+      <button id="btn-bandit-stop" class="btn btn--ghost">⏹ Стоп</button>
+    </div>
+    <div class="bandit__phrases">
+      Быстрые фразы:&nbsp;
+      <button class="chip" data-phrase="Да ты чё, пацан, совсем офигел?!">«Да ты чё, пацан?!»</button>
+      <button class="chip" data-phrase="Отдавай артефакты, и мы разойдёмся по-хорошему.">«Отдавай артефакты»</button>
+      <button class="chip" data-phrase="Топи бродягу, топич! Тут зона, тут свои законы.">«Топи бродягу!»</button>
+    </div>
+  </section>
+
   <footer class="footer">
-    Технологии: Web Speech API (SpeechSynthesis) · Vanilla JS · CSS Grid · Без зависимостей
+    Технологии: Web Speech API (SpeechSynthesis) + Web Audio API (генеративный голос) · Vanilla JS · CSS Grid · Без зависимостей
   </footer>
 </main>
 
 <script src="voices.js"></script>
+<script src="bandit.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -299,3 +299,24 @@ input[type="range"]::-moz-range-thumb {
   font-size: 13px;
   margin-top: 10px;
 }
+
+/* ============ Секция «Голос Бандита» ============ */
+.bandit__head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+.bandit__emoji { font-size: 34px; line-height: 1; }
+.bandit__title { margin: 0 0 4px; font-size: 18px; color: #ffd9a0; }
+.bandit__sub { margin: 0; font-size: 13px; opacity: .75; line-height: 1.45; }
+.btn--bandit {
+  background: linear-gradient(135deg, #b45f1f, #7a3d10);
+  color: #fff; border: none;
+}
+.btn--bandit:hover { filter: brightness(1.15); }
+.btn--bandit:disabled { opacity: .5; cursor: wait; }
+.bandit__phrases { margin-top: 14px; font-size: 13px; opacity: .8; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip {
+  background: rgba(255, 217, 160, .08);
+  border: 1px solid rgba(255, 217, 160, .35);
+  color: #ffd9a0; border-radius: 999px;
+  padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+  transition: background .15s;
+}
+.chip:hover { background: rgba(255, 217, 160, .18); }

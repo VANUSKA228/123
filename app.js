@@ -281,3 +281,56 @@ document.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("beforeunload", () => isSupported && synth.cancel());
+
+/* ============================================================
+ * ГЕНЕРАТИВНЫЙ ГОЛОС БАНДИТА (Web Audio API, bandit.js)
+ * ============================================================ */
+(() => {
+  if (typeof BanditVoice === "undefined") return;
+
+  const $bBtn     = document.getElementById("btn-bandit");
+  const $bStop    = document.getElementById("btn-bandit-stop");
+  const $f0       = document.getElementById("bandit-f0");
+  const $att      = document.getElementById("bandit-attitude");
+  const $grit     = document.getElementById("bandit-grit");
+  const $f0Val    = document.getElementById("bandit-f0-value");
+  const $attVal   = document.getElementById("bandit-attitude-value");
+  const $gritVal  = document.getElementById("bandit-grit-value");
+  if (!$bBtn) return;
+
+  const bindLabel = ($el, $label, fmt) => {
+    const upd = () => { $label.textContent = fmt($el.value); };
+    $el.addEventListener("input", upd); upd();
+  };
+  bindLabel($f0,   $f0Val,   v => `${v} Гц`);
+  bindLabel($att,  $attVal,  v => Number(v).toFixed(1));
+  bindLabel($grit, $gritVal, v => Number(v).toFixed(1));
+
+  let timer = null;
+  function speakAsBandit(text) {
+    const t = (text || "").trim();
+    if (!t) return;
+    clearTimeout(timer);
+    $bBtn.disabled = true;
+    const r = BanditVoice.speak(t, {
+      f0: +$f0.value,
+      attitude: +$att.value,
+      grit: +$grit.value,
+      speed: +$rate.value,
+    });
+    // сколько секунд ещё звучит речь
+    const ms = Math.max(300, Math.min(90000, (r.endTime - r.startedAt) * 1000 + 250));
+    timer = setTimeout(() => { $bBtn.disabled = false; }, ms);
+  }
+
+  $bBtn.addEventListener("click", () => speakAsBandit($input.value));
+  $bStop.addEventListener("click", () => { BanditVoice.stop(); clearTimeout(timer); $bBtn.disabled = false; });
+
+  document.querySelectorAll(".chip[data-phrase]").forEach(chip => {
+    chip.addEventListener("click", () => {
+      $input.value = chip.dataset.phrase;
+      updateCount();
+      speakAsBandit(chip.dataset.phrase);
+    });
+  });
+})();
